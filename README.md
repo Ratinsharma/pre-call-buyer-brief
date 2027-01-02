@@ -37,6 +37,12 @@ Then say: **"Prep me for my call with [company] tomorrow."** The checks need Pyt
 
 [What was tested, and what was not](EVALUATION.md). In short: in a small comparison, Claude without the Skill also wrote a good brief. The Skill's difference is that its quotes, counts and corrections are checked, and that it does not present a guess as research.
 
+```bash
+python tests/test_scripts.py
+```
+
+2027-01-02, this machine: `Ran 15 tests in 0.022s` then `OK`.
+
 ## Limits
 
 - It shows what AI tools say when asked. It cannot show what your buyer read.
