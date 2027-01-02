@@ -1,0 +1,12 @@
+date: 2027-01-02
+command: python scripts/check_ledger.py site/runs/unsourced-correction-ledger.json --truth examples/truth-sheet.md --answers examples/answers
+exit: 1
+changes:
+- Android only | true -> wrong | T3
+- Routely is cheaper | unproven -> wrong | T6
+
+--- stdout ---
+Fix these before writing the brief:
+- claim 3 (Android only): T3 has no source, so the seller cannot prove it. Find one, or mark the claim unproven
+- claim 4 (Routely is cheaper): T6 has no source, so the seller cannot prove it. Find one, or mark the claim unproven
+--- stderr ---

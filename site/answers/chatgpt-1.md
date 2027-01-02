@@ -1,0 +1,1 @@
+For a bakery with timed deliveries, Tidewell and Routely are the two to compare. Tidewell plans around delivery windows, which suits you. The main drawback is that it does not work offline, so drivers in rural areas can lose their route.

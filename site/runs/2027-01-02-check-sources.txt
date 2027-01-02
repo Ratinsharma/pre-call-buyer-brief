@@ -1,0 +1,8 @@
+date: 2027-01-02
+command: python scripts/check_sources.py examples/brief.md --sources examples/truth-sheet.md examples/call.md examples/answers examples/ledger-checked.md
+exit: 0
+
+--- stdout ---
+line 17: declared calculation, check by hand: True: €49 per van per month, no setup fee: €686 a month for 14 vans [calc]. Show [pricing](https://tidewell.example/pricing).
+13 items checked, 0 not traced to a source.
+--- stderr ---
