@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "No offline mode",
+  "verdict": "outdated",
+  "damage": "rules us out",
+  "truth": "T1",
+  "quotes": [
+   {
+    "file": "chatgpt-1.md",
+    "quote": "it does not work offline"
+   },
+   {
+    "file": "chatgpt-3.md",
+    "quote": "Tidewell does not work offline"
+   },
+   {
+    "file": "perplexity-1.md",
+    "quote": "it does not work offline"
+   }
+  ]
+ },
+ {
+  "claim": "Price is about €79",
+  "verdict": "wrong",
+  "damage": "weakens us",
+  "truth": "T2",
+  "quotes": [
+   {
+    "file": "chatgpt-2.md",
+    "quote": "Tidewell costs about €79 per van each month"
+   },
+   {
+    "file": "gemini-1.md",
+    "quote": "Pricing starts at about €79 per van per month"
+   }
+  ]
+ },
+ {
+  "claim": "Android only",
+  "verdict": "true",
+  "damage": "rules us out",
+  "truth": "T3",
+  "quotes": [
+   {
+    "file": "chatgpt-3.md",
+    "quote": "Tidewell only has an Android app"
+   },
+   {
+    "file": "gemini-1.md",
+    "quote": "There is no iPhone app at present"
+   }
+  ]
+ },
+ {
+  "claim": "Routely is cheaper",
+  "verdict": "unproven",
+  "damage": "weakens us",
+  "truth": "T6",
+  "quotes": [
+   {
+    "file": "perplexity-2.md",
+    "quote": "Routely is generally the cheaper of the two"
+   }
+  ]
+ },
+ {
+  "claim": "Plans around delivery windows",
+  "verdict": "right",
+  "damage": "minor",
+  "quotes": [
+   {
+    "file": "chatgpt-1.md",
+    "quote": "Tidewell plans around delivery windows"
+   },
+   {
+    "file": "chatgpt-2.md",
+    "quote": "It plans by delivery window"
+   },
+   {
+    "file": "gemini-1.md",
+    "quote": "food businesses with fixed delivery windows"
+   },
+   {
+    "file": "perplexity-1.md",
+    "quote": "Tidewell plans routes around delivery windows"
+   },
+   {
+    "file": "perplexity-2.md",
+    "quote": "Tidewell plans around delivery windows"
+   }
+  ]
+ },
+ {
+  "claim": "Free 30-day pilot",
+  "verdict": "missing",
+  "damage": "weakens us",
+  "truth": "T5",
+  "quotes": []
+ }
+]
