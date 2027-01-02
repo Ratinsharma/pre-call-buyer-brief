@@ -8,7 +8,7 @@ Then ask early: **What phones do your drivers carry?**
 
 ## Correct, if it comes up
 **1. Offline** (matters for the rural Wicklow rounds)
-**Tools say:** "it does not work offline" (3 of 6 answers)
+**Tools say:** it does not work offline (3 of 6 answers)
 **True:** Works offline since 4 March 2026. Send the [release note](https://tidewell.example/changelog/2026-03).
 **Say:** *That changed on 4 March; let's test it on your rural rounds.*
 

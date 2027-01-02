@@ -2,6 +2,10 @@
 
 **Your buyer asked ChatGPT about you before the call. This Claude Skill finds out what it says, and stops you correcting anything you can't prove.**
 
+[![A one-page call brief with each AI claim marked true, wrong or unproven](docs/demo.png)](https://ratinsharma.github.io/pre-call-buyer-brief/)
+
+**[Try the demo](https://ratinsharma.github.io/pre-call-buyer-brief/)**: open a sample brief and click any claim to see where it came from.
+
 Gartner found that [69% of B2B buyers prefer to check AI-generated insights with a sales rep](https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights) (survey of 645 buyers, published May 2026). That is a good moment for a seller who comes prepared, and a bad one for a seller who guesses.
 
 ## What you get
@@ -9,7 +13,7 @@ Gartner found that [69% of B2B buyers prefer to check AI-generated insights with
 One page to read before the call. From the [worked example](examples/brief.md), a fictional route-planning company:
 
 > **Offline** (matters for the rural Wicklow rounds)
-> **Tools say:** "it does not work offline" (3 of 6 answers)
+> **Tools say:** it does not work offline (3 of 6 answers)
 > **True:** Works offline since 4 March 2026. Send the release note.
 > **Say:** *That changed on 4 March; let's test it on your rural rounds.*
 
@@ -40,8 +44,6 @@ Then say: **"Prep me for my call with [company] tomorrow."** The checks need Pyt
 ```bash
 python tests/test_scripts.py
 ```
-
-2027-01-02, this machine: `Ran 15 tests in 0.022s` then `OK`.
 
 ## Limits
 

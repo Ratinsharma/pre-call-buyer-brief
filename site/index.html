@@ -1,315 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pre-call buyer brief — worked example</title>
-<style>
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #e6e0d4; color: #1c1915;
-  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif; }
-a { color: #1e3f72; }
-a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible {
-  outline: 2px solid #1e3f72; outline-offset: 2px; }
-.sheet { max-width: 46rem; margin: 0 auto; background: #fbf7f0; min-height: 100vh;
-  padding: 1.5rem 1.25rem 3.5rem; box-shadow: 0 0 0 1px #d4cdc0; }
-.what { margin: 0; font-size: 1.05rem; line-height: 1.4; }
-.links { font-family: "Segoe UI", sans-serif; font-size: 0.92rem; line-height: 1.5; }
-.links a { display: block; overflow-wrap: anywhere; }
-.sample { display: inline-block; margin: 0.2rem 0 0.6rem; padding: 0.12rem 0.4rem;
-  background: #1c1915; color: #fbf7f0; font-family: "Segoe UI", sans-serif;
-  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
-h2 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
-.note { font-family: "Segoe UI", sans-serif; font-size: 0.95rem; }
-pre { font-family: Consolas, "Courier New", monospace; font-size: 0.82rem; line-height: 1.45;
-  background: #fff; border: 1px solid #d4cdc0; padding: 0.75rem; overflow: auto;
-  white-space: pre-wrap; margin: 0.4rem 0 0.8rem; }
-.filelink { font-family: "Segoe UI", sans-serif; font-size: 0.88rem; }
-.ledger-heading { margin: 1rem 0 0; font-family: Consolas, monospace; font-size: 0.95rem; }
-details.claim { border-top: 1px solid #d4cdc0; padding: 0.35rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-.source { margin: 0.7rem 0 0.2rem; }
-.source p { margin: 0 0 0.25rem; font-family: "Segoe UI", sans-serif; font-size: 0.88rem; }
-.refusal { border-left: 4px solid #8c2f2f; padding-left: 0.8rem; margin-top: 1.6rem; }
-form { font-family: "Segoe UI", sans-serif; display: grid; gap: 0.55rem; max-width: 36rem; }
-label { display: grid; gap: 0.2rem; font-size: 0.88rem; }
-select, button { font: inherit; }
-button { background: #1c1915; color: #fbf7f0; border: 0; padding: 0.45rem 0.75rem;
-  justify-self: start; cursor: pointer; }
-#result { min-height: 1.2rem; white-space: pre-wrap; }
-#result.refused { border-left: 4px solid #8c2f2f; padding-left: 0.6rem; }
-@media (max-width: 640px) {
-  .sheet { padding: 1rem 0.85rem 2.5rem; }
-  pre { font-size: 0.78rem; }
-}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pre-Call Buyer Brief: what AI told your buyer</title>
+<meta name="description" content="Before a sales call, see what AI tools say about you, what is wrong, and what to say.">
+<meta property="og:title" content="Pre-Call Buyer Brief: what AI told your buyer">
+<meta property="og:description" content="Before a sales call, see what AI tools say about you, what is wrong, and what to say.">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090c'/%3E%3Cg fill='%23a8c8ff'%3E%3Ccircle cx='10' cy='16' r='2.4'/%3E%3Ccircle cx='16' cy='21' r='2.4'/%3E%3Ccircle cx='22' cy='11' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
-<main class="sheet">
-<p class="what">This is a pre-call buyer brief from saved answers about the fictional company Tidewell, and it will not say what a buyer probably read.</p>
-<p class="links">
-<a href="https://github.com/Ratinsharma/pre-call-buyer-brief">https://github.com/Ratinsharma/pre-call-buyer-brief</a>
-<a href="https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA">https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA</a>
-</p>
-<h2>Worked example</h2>
-<p class="sample">Sample data</p>
-<p class="note">examples/brief.md disagrees with the ledger checker stdout. The comparison file records the mismatch. This page shows the checker stdout, not that brief.</p>
-<p class="filelink"><a href="runs/2027-01-02-check-ledger.txt">runs/2027-01-02-check-ledger.txt</a></p>
-<pre>date: 2027-01-02
-command: python scripts/check_ledger.py examples/ledger.json --truth examples/truth-sheet.md --answers examples/answers
-exit: 0
-
---- stdout ---
-# Claim ledger: 6 saved answers
-
-Checked: quotes are word for word, and each correction has a sourced fact.
-This is what AI tools said when asked, not proof of what this buyer read.
-
-## Wrong
-
-- **Price is about €79** (in 2 of 6 answers; weakens us)
-  - chatgpt-2.md: &quot;Tidewell costs about €79 per van each month&quot;
-  - gemini-1.md: &quot;Pricing starts at about €79 per van per month&quot;
-  - T2: Price is €49 per van per month, no setup fee Source: https://tidewell.example/pricing
-
-## Out of date
-
-- **No offline mode** (in 3 of 6 answers; rules us out)
-  - chatgpt-1.md: &quot;it does not work offline&quot;
-  - chatgpt-3.md: &quot;Tidewell does not work offline&quot;
-  - perplexity-1.md: &quot;it does not work offline&quot;
-  - T1: Tidewell works offline since 4 March 2026 Source: https://tidewell.example/changelog/2026-03
-
-## True, and it hurts us
-
-- **Android only** (in 2 of 6 answers; rules us out)
-  - chatgpt-3.md: &quot;Tidewell only has an Android app&quot;
-  - gemini-1.md: &quot;There is no iPhone app at present&quot;
-  - T3: Drivers need an Android phone. There is no iPhone app and no date for one Source: none
-
-## Right, so do not repeat it
-
-- **Plans around delivery windows** (in 5 of 6 answers; minor)
-  - chatgpt-1.md: &quot;Tidewell plans around delivery windows&quot;
-  - chatgpt-2.md: &quot;It plans by delivery window&quot;
-  - gemini-1.md: &quot;food businesses with fixed delivery windows&quot;
-  - perplexity-1.md: &quot;Tidewell plans routes around delivery windows&quot;
-  - perplexity-2.md: &quot;Tidewell plans around delivery windows&quot;
-
-## We cannot prove otherwise
-
-- **Routely is cheaper** (in 1 of 6 answers; weakens us)
-  - perplexity-2.md: &quot;Routely is generally the cheaper of the two&quot;
-  - T6: We&#x27;re cheaper than Routely and customers say support is better Source: none
-
-## Not mentioned
-
-- **Free 30-day pilot** (in none of the answers; weakens us)
-  - T5: Pilot is 30 days and free Source: https://tidewell.example/pilot
---- stderr ---
-</pre>
-<p class="filelink"><a href="runs/2027-01-02-brief-vs-ledger.txt">runs/2027-01-02-brief-vs-ledger.txt</a></p>
-<pre>date: 2027-01-02
-command: python scripts/build_site.py
-rule: a brief quote immediately followed by N of M disagrees when the checker stdout has a different number of quote lines containing that quote, or no quote line equal to it.
-brief: examples/brief.md
-ledger_command: python scripts/check_ledger.py examples/ledger.json --truth examples/truth-sheet.md --answers examples/answers
-result: disagrees
-brief quote paired with 3 of 6; checker quote lines containing it: 2; checker quote lines equal to it: 2; count_matches: no; equal_to_a_checker_quote: yes
-brief quote: it does not work offline
-brief quote paired with 2 of 6; checker quote lines containing it: 2; checker quote lines equal to it: 0; count_matches: yes; equal_to_a_checker_quote: no
-brief quote: about €79 per van
-</pre>
-<h2>Open a claim</h2>
-<p class="note">Each claim is a block from the checker stdout. Open it to read the answer file the quote is credited to.</p>
-<p class="ledger-heading">## Wrong</p>
-<details class="claim" id="claim-1">
-<summary>- **Price is about €79** (in 2 of 6 answers; weakens us)</summary>
-<pre>  - chatgpt-2.md: &quot;Tidewell costs about €79 per van each month&quot;
-  - gemini-1.md: &quot;Pricing starts at about €79 per van per month&quot;
-  - T2: Price is €49 per van per month, no setup fee Source: https://tidewell.example/pricing</pre>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-2.md">examples/answers/chatgpt-2.md</a></p>
-<pre>Tidewell costs about €79 per van each month, which is high for a small fleet. It plans by delivery window and is easy for office staff to learn.
-</pre>
+<nav class="wrap top" aria-label="Site">
+<a href="https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA"><span aria-hidden="true">←&nbsp;</span>Back to Ratin's profile</a>
+<a href="https://github.com/Ratinsharma/pre-call-buyer-brief">See the code</a>
+</nav>
+<main class="wrap">
+<header class="hero">
+<p class="name">Pre-Call Buyer Brief <span class="tag">Sample data</span></p>
+<h1>Your buyer asked AI about you first.</h1>
+<p class="lead">This is the one page you read before the call: what AI tools say, what is true, and what to say back.</p>
+</header>
+<div class="desk">
+<article class="panel sheet" aria-labelledby="who">
+<div class="top2"><div><h2 id="who">Nora Feeney</h2><p class="soft">Operations director, Harrow Bakery</p></div><p class="when"><b>14 Oct</b><span>14 vans</span></p></div>
+<div class="open"><p class="small dim">Open with</p><p class="line" id="open"></p><p class="soft" id="ask"></p></div>
+<div id="claims"></div>
+</article>
+<aside class="panel src" aria-labelledby="src-h"><h2 id="src-h" class="sub">Where it came from</h2><p class="soft small" id="src-note" role="status"></p><div id="srcs"></div></aside>
 </div>
-<div class="source">
-<p>Source answer file <a href="answers/gemini-1.md">examples/answers/gemini-1.md</a></p>
-<pre>Tidewell is aimed at food businesses with fixed delivery windows. Pricing starts at about €79 per van per month. There is no iPhone app at present.
-</pre>
-</div>
-</details>
-<p class="ledger-heading">## Out of date</p>
-<details class="claim" id="claim-2">
-<summary>- **No offline mode** (in 3 of 6 answers; rules us out)</summary>
-<pre>  - chatgpt-1.md: &quot;it does not work offline&quot;
-  - chatgpt-3.md: &quot;Tidewell does not work offline&quot;
-  - perplexity-1.md: &quot;it does not work offline&quot;
-  - T1: Tidewell works offline since 4 March 2026 Source: https://tidewell.example/changelog/2026-03</pre>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-1.md">examples/answers/chatgpt-1.md</a></p>
-<pre>For a bakery with timed deliveries, Tidewell and Routely are the two to compare. Tidewell plans around delivery windows, which suits you. The main drawback is that it does not work offline, so drivers in rural areas can lose their route.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-3.md">examples/answers/chatgpt-3.md</a></p>
-<pre>Routely has apps for iPhone and Android. Tidewell only has an Android app, so check what phones your drivers carry. Tidewell does not work offline.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/perplexity-1.md">examples/answers/perplexity-1.md</a></p>
-<pre>Tidewell plans routes around delivery windows. Reviewers mention that it does not work offline [1]. [1] https://vanreview.example/tidewell-2025
-</pre>
-</div>
-</details>
-<p class="ledger-heading">## True, and it hurts us</p>
-<details class="claim" id="claim-3">
-<summary>- **Android only** (in 2 of 6 answers; rules us out)</summary>
-<pre>  - chatgpt-3.md: &quot;Tidewell only has an Android app&quot;
-  - gemini-1.md: &quot;There is no iPhone app at present&quot;
-  - T3: Drivers need an Android phone. There is no iPhone app and no date for one Source: none</pre>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-3.md">examples/answers/chatgpt-3.md</a></p>
-<pre>Routely has apps for iPhone and Android. Tidewell only has an Android app, so check what phones your drivers carry. Tidewell does not work offline.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/gemini-1.md">examples/answers/gemini-1.md</a></p>
-<pre>Tidewell is aimed at food businesses with fixed delivery windows. Pricing starts at about €79 per van per month. There is no iPhone app at present.
-</pre>
-</div>
-</details>
-<p class="ledger-heading">## Right, so do not repeat it</p>
-<details class="claim" id="claim-4">
-<summary>- **Plans around delivery windows** (in 5 of 6 answers; minor)</summary>
-<pre>  - chatgpt-1.md: &quot;Tidewell plans around delivery windows&quot;
-  - chatgpt-2.md: &quot;It plans by delivery window&quot;
-  - gemini-1.md: &quot;food businesses with fixed delivery windows&quot;
-  - perplexity-1.md: &quot;Tidewell plans routes around delivery windows&quot;
-  - perplexity-2.md: &quot;Tidewell plans around delivery windows&quot;</pre>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-1.md">examples/answers/chatgpt-1.md</a></p>
-<pre>For a bakery with timed deliveries, Tidewell and Routely are the two to compare. Tidewell plans around delivery windows, which suits you. The main drawback is that it does not work offline, so drivers in rural areas can lose their route.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/chatgpt-2.md">examples/answers/chatgpt-2.md</a></p>
-<pre>Tidewell costs about €79 per van each month, which is high for a small fleet. It plans by delivery window and is easy for office staff to learn.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/gemini-1.md">examples/answers/gemini-1.md</a></p>
-<pre>Tidewell is aimed at food businesses with fixed delivery windows. Pricing starts at about €79 per van per month. There is no iPhone app at present.
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/perplexity-1.md">examples/answers/perplexity-1.md</a></p>
-<pre>Tidewell plans routes around delivery windows. Reviewers mention that it does not work offline [1]. [1] https://vanreview.example/tidewell-2025
-</pre>
-</div>
-<div class="source">
-<p>Source answer file <a href="answers/perplexity-2.md">examples/answers/perplexity-2.md</a></p>
-<pre>Routely is generally the cheaper of the two. Tidewell plans around delivery windows and stores data in the EU.
-</pre>
-</div>
-</details>
-<p class="ledger-heading">## We cannot prove otherwise</p>
-<details class="claim" id="claim-5">
-<summary>- **Routely is cheaper** (in 1 of 6 answers; weakens us)</summary>
-<pre>  - perplexity-2.md: &quot;Routely is generally the cheaper of the two&quot;
-  - T6: We&#x27;re cheaper than Routely and customers say support is better Source: none</pre>
-<div class="source">
-<p>Source answer file <a href="answers/perplexity-2.md">examples/answers/perplexity-2.md</a></p>
-<pre>Routely is generally the cheaper of the two. Tidewell plans around delivery windows and stores data in the EU.
-</pre>
-</div>
-</details>
-<p class="ledger-heading">## Not mentioned</p>
-<details class="claim" id="claim-6">
-<summary>- **Free 30-day pilot** (in none of the answers; weakens us)</summary>
-<pre>  - T5: Pilot is 30 days and free Source: https://tidewell.example/pilot</pre>
-</details>
-<h2>Source check of examples/brief.md</h2>
-<p class="note">Stdout from the source checker. This is not the ledger.</p>
-<p class="filelink"><a href="runs/2027-01-02-check-sources.txt">runs/2027-01-02-check-sources.txt</a></p>
-<pre>date: 2027-01-02
-command: python scripts/check_sources.py examples/brief.md --sources examples/truth-sheet.md examples/call.md examples/answers examples/ledger-checked.md
-exit: 0
-
---- stdout ---
-line 17: declared calculation, check by hand: True: €49 per van per month, no setup fee: €686 a month for 14 vans [calc]. Show [pricing](https://tidewell.example/pricing).
-13 items checked, 0 not traced to a source.
---- stderr ---
-</pre>
-<section class="refusal">
-<h2>Correction with no source</h2>
-<p class="sample">Sample data</p>
-<p class="note">Same saved answers and truth sheet. Claims whose truth-sheet source is empty, and whose verdict was not already a correction, were set to wrong. The checker refused them.</p>
-<p class="filelink"><a href="runs/2027-01-02-unsourced-correction.txt">runs/2027-01-02-unsourced-correction.txt</a></p>
-<pre id="refusal-run">date: 2027-01-02
-command: python scripts/check_ledger.py site/runs/unsourced-correction-ledger.json --truth examples/truth-sheet.md --answers examples/answers
-exit: 1
-changes:
-- Android only | true -&gt; wrong | T3
-- Routely is cheaper | unproven -&gt; wrong | T6
-
---- stdout ---
-Fix these before writing the brief:
-- claim 3 (Android only): T3 has no source, so the seller cannot prove it. Find one, or mark the claim unproven
-- claim 4 (Routely is cheaper): T6 has no source, so the seller cannot prove it. Find one, or mark the claim unproven
---- stderr ---
-</pre>
-<form id="correct">
-<label>Fact
-<select name="fact">
-<option value="T1">T1 — Tidewell works offline since 4 March 2026 — source: https://tidewell.example/changelog/2026-03</option>
-<option value="T2">T2 — Price is €49 per van per month, no setup fee — source: https://tidewell.example/pricing</option>
-<option value="T3">T3 — Drivers need an Android phone. There is no iPhone app and no date for one — source: none</option>
-<option value="T4">T4 — Data is stored in Dublin — source: https://tidewell.example/security</option>
-<option value="T5">T5 — Pilot is 30 days and free — source: https://tidewell.example/pilot</option>
-<option value="T6">T6 — We&#x27;re cheaper than Routely and customers say support is better — source: none</option>
-</select>
-</label>
-<label>Verdict
-<select name="verdict">
-<option value="wrong">wrong</option>
-<option value="outdated">outdated</option>
-<option value="true">true</option>
-<option value="right">right</option>
-<option value="unproven">unproven</option>
-<option value="missing">missing</option>
-</select>
-</label>
-<button type="submit">Check this correction</button>
-<p id="result"></p>
-</form>
-</section>
-<script id="checker-data" type="application/json">{"facts": {"T1": {"fact": "Tidewell works offline since 4 March 2026", "source": "https://tidewell.example/changelog/2026-03", "checked": ""}, "T2": {"fact": "Price is €49 per van per month, no setup fee", "source": "https://tidewell.example/pricing", "checked": ""}, "T3": {"fact": "Drivers need an Android phone. There is no iPhone app and no date for one", "source": "", "checked": ""}, "T4": {"fact": "Data is stored in Dublin", "source": "https://tidewell.example/security", "checked": ""}, "T5": {"fact": "Pilot is 30 days and free", "source": "https://tidewell.example/pilot", "checked": ""}, "T6": {"fact": "We're cheaper than Routely and customers say support is better", "source": "", "checked": ""}}, "correctionVerdicts": ["wrong", "outdated", "missing"], "refusalLines": ["- claim 3 (Android only): T3 has no source, so the seller cannot prove it. Find one, or mark the claim unproven", "- claim 4 (Routely is cheaper): T6 has no source, so the seller cannot prove it. Find one, or mark the claim unproven"]}</script>
-<script>
-const data = JSON.parse(document.getElementById("checker-data").textContent);
-document.getElementById("correct").addEventListener("submit", function (event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const id = form.fact.value;
-  const verdict = form.verdict.value;
-  const fact = data.facts[id];
-  const result = document.getElementById("result");
-  result.className = "";
-  if (data.correctionVerdicts.indexOf(verdict) === -1) {
-    result.textContent = "The checker does not treat that verdict as a correction.";
-    return;
-  }
-  if (!fact || !fact.source) {
-    const lines = data.refusalLines.filter(function (line) { return line.indexOf(id + " has no source") !== -1; });
-    result.className = "refused";
-    result.textContent = lines.length ? lines.join("\n") : data.refusalLines.join("\n");
-    document.getElementById("refusal-run").scrollIntoView({block: "nearest"});
-    return;
-  }
-  result.textContent = "The saved run did not refuse this fact. This page will not add a correction.";
-});
-</script>
+<footer class="foot"><p>Nora, Tidewell and the answers are invented. The brief shows what AI tools said when asked. It is not proof of what this buyer read. A correction with no source is refused.</p><details class="raw"><summary>Show the raw output</summary><pre id="raw"></pre></details></footer>
 </main>
+<script src="data.js"></script><script src="app.js"></script>
 </body>
 </html>
